@@ -47,7 +47,7 @@
   <div class="wrap article-wrap">
     <nav class="crumbs"><a href="../../">GoldLab</a> <span>/</span> <a href="../../learn/">Learn</a></nav>
     <header class="article-head">
-      <div class="kicker">Guide · 8 min read · Updated 2026-11-10</div>
+      <div class="kicker">Guide · 9 min read · Updated 2026-11-10</div>
       <h1>XAUUSD Spread Explained: What It Costs and When It Widens</h1>
       <p class="lead">XAUUSD spread explained: bid vs ask, points vs pips in MT5, the dollar cost per lot, why spread hurts scalping more, and when gold spreads widen.</p>
     </header>
@@ -120,6 +120,7 @@
 <li><strong>Was it backtested with real spreads?</strong> The MT5 tester mode "every tick based on real ticks" replays recorded spreads. See <a href="../../learn/backtest-ea-mt5-strategy-tester/">how to backtest an EA in MT5</a> for why a 20-point spread gap changes the result.</li>
 <li><strong>How short are its stops?</strong> The <a href="../../ea/ny-opening-range/">NY Opening Range EA</a> works from an M5 signal window, so the spread is a bigger share of each stop than for an H1 or H4 system such as the <a href="../../ea/london-breakout/">London Breakout EA</a>, which measures its range on M15. Test both on your own broker's data and compare the cost per trade.</li>
 </ul>
+<p>Spread is paid once per trade. An EA that holds positions past the daily rollover also pays a nightly financing charge, which on multi-day trades can cost more than the spread: see <a href="../../learn/xauusd-swap-explained/">XAUUSD swap explained</a>.</p>
 
 <div class="callout warn"><strong>Honest risk note.</strong> Spreads, commissions and slippage are real costs that you cannot remove, only measure and manage. The figures in this guide are illustrations, not quotes from any broker. In fast markets the spread can be many times its normal size and orders can fill worse than the stop price. Nothing here is a trade recommendation.</div>
 
@@ -128,7 +129,7 @@
 <li>Spread = ask minus bid; the chart shows the bid, so sell stops and buy limits react to the hidden ask.</li>
 <li>Cost in USD = spread × 100 × lots: 0.25 is 25 USD per lot.</li>
 <li>Measure the spread as a share of your stop: 0.125R on a 2 USD stop, 0.01R on a 25 USD stop.</li>
-<li>Expect wider spreads at rollover, around news and at the weekly open, and pad sell stops for it.</li>
+<li>Expect wider spreads at rollover, around news and at the weekly open, and pad sell stops for it (news-day numbers: <a href="../../learn/trading-gold-during-news/">trading gold during news</a>).</li>
 </ul>
 
 <section class="faq">

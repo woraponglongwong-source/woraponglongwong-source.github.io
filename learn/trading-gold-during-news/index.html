@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Gold During News: NFP, CPI &amp; FOMC Risk · GoldLab</title>
+<meta name="description" content="Trading gold during news: NFP, CPI and FOMC times in MT5, how far XAUUSD spreads widen, slippage past your stop in R, and how to set an EA news filter.">
+<meta property="og:title" content="Trading Gold During News: NFP, CPI &amp; FOMC Risk · GoldLab">
+<meta property="og:description" content="Trading gold during news: NFP, CPI and FOMC times in MT5, how far XAUUSD spreads widen, slippage past your stop in R, and how to set an EA news filter.">
+<meta property="og:image" content="https://goldlab.trade/assets/og/learn-trading-gold-during-news.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://goldlab.trade/learn/trading-gold-during-news/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldLab">
+<link rel="canonical" href="https://goldlab.trade/learn/trading-gold-during-news/">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Trading Gold During News: NFP, CPI and FOMC Risk on XAUUSD", "description": "Trading gold during news: NFP, CPI and FOMC times in MT5, how far XAUUSD spreads widen, slippage past your stop in R, and how to set an EA news filter.", "inLanguage": "en", "url": "https://goldlab.trade/learn/trading-gold-during-news/", "image": "https://goldlab.trade/assets/og/learn-trading-gold-during-news.jpg", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://goldlab.trade/learn/trading-gold-during-news/", "author": {"@type": "Organization", "name": "GoldLab", "url": "https://goldlab.trade/"}, "publisher": {"@type": "Organization", "name": "GoldLab", "logo": {"@type": "ImageObject", "url": "https://goldlab.trade/assets/logo.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What time is NFP in MT5?", "acceptedAnswer": {"@type": "Answer", "text": "NFP is released at 08:30 New York time, which is 13:30 UTC in winter and 12:30 UTC in summer. On many brokers whose server runs GMT+2 in winter and GMT+3 in summer it shows as 15:30 server time, but check your own broker's clock in Market Watch."}}, {"@type": "Question", "name": "Why does the gold spread widen during news?", "acceptedAnswer": {"@type": "Answer", "text": "In the seconds around a release, liquidity providers reduce the size they quote and widen their prices to protect themselves from the jump. Your broker passes that on, so the gap between bid and ask on XAUUSD can be several times its normal size for a short time."}}, {"@type": "Question", "name": "Should I turn off my EA during news?", "acceptedAnswer": {"@type": "Answer", "text": "Many traders pause EAs, or use a news filter, around high-impact US releases, especially for breakout or tight-stop strategies. Whether it suits your EA depends on its stop size and logic; comparing results on a demo with and without the filter is the most direct way to decide."}}, {"@type": "Question", "name": "Can a stop loss fail during news?", "acceptedAnswer": {"@type": "Answer", "text": "The stop is still triggered, but it becomes a market order and may be filled at a worse price than the stop level when price jumps. That slippage can make a loss larger than planned. A guaranteed stop is a separate product that most MT5 accounts do not offer."}}, {"@type": "Question", "name": "Does the MT5 Strategy Tester include news events?", "acceptedAnswer": {"@type": "Answer", "text": "The price history includes the moves that happened on news days, but MT5's calendar functions do not work in the tester, so an EA's live news filter is ignored there unless the EA reads event times from its own file."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GoldLab", "item": "https://goldlab.trade/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://goldlab.trade/learn/"}, {"@type": "ListItem", "position": 3, "name": "Trading Gold During News: NFP, CPI and FOMC Risk on XAUUSD", "item": "https://goldlab.trade/learn/trading-gold-during-news/"}]}]</script>
+<meta name="theme-color" content="#070d1a">
+<meta name="google-site-verification" content="AoyS69iYM0KUBS375ShKPWs4FY5b3LdPtCelTJK63AM" />
+<link rel="alternate" hreflang="en" href="https://goldlab.trade/learn/trading-gold-during-news/">
+<link rel="alternate" hreflang="x-default" href="https://goldlab.trade/learn/trading-gold-during-news/">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/logo-256.png" alt="GoldLab logo" width="40" height="40"><span><b>GOLD</b>LAB</span></a>
+    <nav class="nav-links">
+      <a href="../../#levels">Today's levels</a>
+      <a href="../../#lessons">Lessons</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../ea/" class="nav-ea">EAs</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../buy/" class="nav-ea">Buy</a>
+    </nav>
+    <label class="lang" aria-label="Language">
+      <select onchange="location.href=this.value"><option value="../../learn/trading-gold-during-news/" selected>English</option><option value="../../th/">ไทย</option><option value="../../vi/">Tiếng Việt</option><option value="../../id/">Bahasa Indonesia</option><option value="../../es/">Español</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="wrap article-wrap">
+    <nav class="crumbs"><a href="../../">GoldLab</a> <span>/</span> <a href="../../learn/">Learn</a></nav>
+    <header class="article-head">
+      <div class="kicker">Guide · 10 min read · Updated 2026-12-08</div>
+      <h1>Trading Gold During News: NFP, CPI and FOMC Risk on XAUUSD</h1>
+      <p class="lead">Trading gold during news: NFP, CPI and FOMC times in MT5, how far XAUUSD spreads widen, slippage past your stop in R, and how to set an EA news filter.</p>
+    </header>
+    <article class="article">
+<p class="intro">A few times a month, US economic data hits the market at a scheduled minute and gold can move more in five minutes than in the whole morning before it. Non-Farm Payrolls (NFP), the Consumer Price Index (CPI) and Federal Reserve (FOMC) decisions are the big three for XAUUSD. The direction is not knowable in advance, but the risks are: wider spreads, slippage past your stop, and EAs that keep trading straight through the release. This guide puts numbers on those risks and shows how to set up a news filter in MT5.</p>
+
+<h2>Why gold reacts to US data</h2>
+<p>Gold is priced in US dollars and pays no interest, so anything that shifts expectations for US interest rates or the dollar tends to move it. A strong jobs or inflation number can push rate expectations up and gold down; a weak one can do the opposite. In practice the first reaction is often a spike one way, a reversal, and then a move the other way, because the headline, the revisions and the details are read in sequence. That two-way whip is what makes news minutes dangerous for stops and pending orders, whichever way price finally settles.</p>
+
+<h2>The releases that move XAUUSD most</h2>
+<table>
+<thead><tr><th>Release</th><th>When</th><th>New York time</th><th>UTC (winter / summer)</th></tr></thead>
+<tbody>
+<tr><td>Non-Farm Payrolls (Employment Situation)</td><td>Monthly, usually the first Friday</td><td>08:30</td><td>13:30 / 12:30</td></tr>
+<tr><td>CPI (consumer inflation)</td><td>Monthly, around mid-month</td><td>08:30</td><td>13:30 / 12:30</td></tr>
+<tr><td>FOMC rate decision</td><td>8 scheduled meetings a year</td><td>14:00 statement, 14:30 press conference</td><td>19:00 / 18:00</td></tr>
+<tr><td>Other US data (PCE, retail sales, GDP, jobless claims)</td><td>Weekly or monthly</td><td>mostly 08:30 or 10:00</td><td>varies</td></tr>
+</tbody>
+</table>
+<p>MT5 shows these in the <strong>Calendar</strong> tab of the Toolbox (Ctrl+T), with an impact level for each event. Times there and on your chart follow the broker's <em>server</em> clock, not your local time. Many brokers run GMT+2 in winter and GMT+3 in summer, in which case an 08:30 New York release usually lands at 15:30 server time all year; check yours by comparing the server clock in Market Watch with UTC. For two or three weeks in March and late October to early November, the US and Europe change clocks on different dates, so that offset can shift by an hour.</p>
+
+<h2>Cost 1: the spread widens</h2>
+<p>Liquidity providers pull back in the seconds around a release, and the gap between bid and ask can widen several times over. With a 100 oz contract, every 1.00 USD of spread costs 100 USD per lot. The figures below are illustrative; watch your own broker's Spread column on a release day to see real ones.</p>
+<table>
+<thead><tr><th>Moment</th><th>Spread (price)</th><th>Points, 2-digit quote</th><th>Cost at 0.10 lot</th><th>Cost at 1.00 lot</th></tr></thead>
+<tbody>
+<tr><td>Normal busy hours</td><td>0.20 USD</td><td>20</td><td>2 USD</td><td>20 USD</td></tr>
+<tr><td>Minutes before the release</td><td>0.60 USD</td><td>60</td><td>6 USD</td><td>60 USD</td></tr>
+<tr><td>Release second (example)</td><td>1.50 USD</td><td>150</td><td>15 USD</td><td>150 USD</td></tr>
+</tbody>
+</table>
+<p>A wider spread also moves the Ask away from the Bid that your chart shows, so a sell trade's stop (triggered by the Ask) can be hit while the chart line never touches it. The mechanics are in <a href="../../learn/xauusd-spread-explained/">XAUUSD spread explained</a>.</p>
+
+<h2>Cost 2: slippage turns 1R into 2R</h2>
+<p>A stop loss in MT5 becomes a market order once it is triggered. In a fast market the next available price can be well past your stop level, and the gap between the two is slippage. The tighter the stop, the bigger that slippage is relative to your planned risk.</p>
+<div class="callout"><strong>Example.</strong> A 10,000 USD account risks 1% (100 USD) per trade. With a 10.00 USD stop that is 100 ÷ (10 × 100) = <strong>0.10 lot</strong>; the <a href="../../tools/gold-lot-size-calculator/">gold lot size calculator</a> gives the same number. If the release pushes the fill 4.00 USD past the stop, the loss is (10 + 4) × 100 × 0.10 = <strong>140 USD, or 1.4R</strong>.</div>
+<table>
+<thead><tr><th>Stop distance</th><th>Lot for 100 USD risk</th><th>Planned loss</th><th>Loss with 4 USD slippage</th><th>In R</th></tr></thead>
+<tbody>
+<tr><td>3 USD (scalping)</td><td>0.33</td><td>99 USD</td><td>231 USD</td><td>2.3R</td></tr>
+<tr><td>10 USD (intraday)</td><td>0.10</td><td>100 USD</td><td>140 USD</td><td>1.4R</td></tr>
+<tr><td>25 USD (swing)</td><td>0.04</td><td>100 USD</td><td>116 USD</td><td>1.2R</td></tr>
+</tbody>
+</table>
+<p>The same 4 USD of slippage costs a scalper more than double the planned risk and a swing trader about a sixth extra. That is why fixed-risk rules such as the <a href="../../learn/one-percent-rule-gold/">1% rule</a> quietly become 2% or more on news days for tight-stop strategies. Slippage is not guaranteed on every release, and it can occasionally work in your favour, but a plan should assume the bad case.</p>
+
+<h2>Cost 3: margin and stop out on small accounts</h2>
+<p>A wider spread and a fast move both cut equity the instant they happen, before any stop is reached. Take a 1,000 USD account holding 0.50 lot at a gold price of 4,000 with 1:500 leverage. Margin is 0.50 × 100 × 4,000 ÷ 500 = 400 USD, so the margin level starts at 250%. An extra 1.30 USD of spread costs 65 USD straight away (margin level 234%), and a 10 USD move against the position costs another 500 USD, which takes the margin level to about 109%. A 50% stop out would then sit less than 5 USD further away. Check your own numbers with the <a href="../../tools/margin-calculator/">margin calculator</a>, and see <a href="../../learn/xauusd-leverage-explained/">XAUUSD leverage explained</a> for how stop out levels work.</p>
+
+<h2>Why pending orders and EAs get caught</h2>
+<ul>
+<li><strong>Straddles fill both ways.</strong> A buy stop above and a sell stop below the price before a release can both be triggered in the first whipsaw, leaving two losing trades instead of one winner.</li>
+<li><strong>Breakout EAs see a "breakout".</strong> A news spike clears ranges and channels in seconds, which is exactly the signal a breakout system waits for, often at the worst fill of the day.</li>
+<li><strong>Session EAs overlap the release.</strong> The <a href="../../ea/london-breakout/">London Breakout EA</a> opens trades in the morning but by default keeps them until 20:00 server time, so on NFP day a morning trade can still be open at the release. A New York session system such as the <a href="../../ea/ny-opening-range/">NY Opening Range EA</a> builds its range in the hours US data lands, so compare its session inputs with the calendar.</li>
+<li><strong>Spread filters measured in the wrong digits.</strong> A max-spread input of 50 points means 0.50 USD on a 2-digit quote but only 0.05 USD on a 3-digit quote. Set wrong, it either blocks every trade or never blocks anything; see <a href="../../learn/mt5-ea-not-trading-fix/">MT5 EA not trading</a>.</li>
+</ul>
+
+<h2>How to set up a news filter</h2>
+<p>A news filter is a window of time around high-impact events in which an EA or a manual trader does not open new trades, and sometimes closes or protects open ones. There are three common ways to run one:</p>
+<ol>
+<li><strong>Manual pause.</strong> Check the week's calendar on Monday, then switch off Algo Trading (or remove the EA) before each high-impact US release and switch it back on after. Simple, but it relies on you being there.</li>
+<li><strong>An EA with a built-in filter.</strong> MQL5 EAs can read MT5's own economic calendar while running live. Typical inputs are the currency (USD), the minimum impact (high), and minutes before and after.</li>
+<li><strong>A separate utility.</strong> Some traders run a calendar tool that disables trading for every EA on the account during the window.</li>
+</ol>
+<p>A common starting window is 30 minutes before and 30 to 60 minutes after the event; FOMC days often get a longer gap because the press conference follows the statement. The cost of skipping is smaller than it feels: blocking one hour around five high-impact US releases a month removes about 5 of the roughly 500 hours gold trades in a month, around 1% of the time.</p>
+<div class="callout"><strong>Backtest caveat.</strong> MT5's calendar functions are not available in the Strategy Tester, so a news filter that reads the live calendar is simply ignored in a backtest. Unless the EA loads a list of past event times from a file, your report includes trades the live EA would have skipped, and the other way round. More on reading tester results in <a href="../../learn/backtest-ea-mt5-strategy-tester/">how to backtest an EA in MT5</a>.</div>
+<p>If you trade a prop firm account, also read its rules: some firms ban opening or closing trades in a window around high-impact news, which applies to EAs as well. The drawdown side is covered in <a href="../../learn/gold-ea-prop-firm/">using a gold EA on a prop firm account</a>.</p>
+
+<h2>If you choose to trade the release</h2>
+<p>Some traders do trade news on purpose. If you do, the risk math changes, not just the entry:</p>
+<ul>
+<li>Size from a wider stop plus an allowance for slippage, not from the stop alone. With 100 USD risk, a 10 USD stop and 4 USD of assumed slippage, the lot is 100 ÷ (14 × 100) = about 0.07, not 0.10.</li>
+<li>Use a stop based on recent volatility rather than a fixed number; see <a href="../../learn/gold-stop-loss-atr/">how to set a stop loss on gold with ATR</a>.</li>
+<li>Expect the risk-reward you planned to be worse after costs; the <a href="../../tools/risk-reward-calculator/">risk reward calculator</a> shows how much the break-even win rate rises when the loss side grows.</li>
+<li>Know that weekend gaps and unscheduled headlines carry the same slippage risk with no calendar warning.</li>
+</ul>
+
+<div class="callout warn"><strong>Honest risk note.</strong> Nobody can know which way gold will move on a release, and this guide does not suggest a direction. A news filter reduces exposure to the most volatile minutes; it does not make a strategy profitable and cannot protect against gaps or unscheduled news. The spreads, slippage and prices here are illustrative. Test any setting on a demo account first. Past and backtested results do not guarantee future results. Nothing here is a trade recommendation.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+<li>NFP and CPI land at 08:30 New York time and FOMC decisions at 14:00; convert them to your broker's server time.</li>
+<li>Around a release the spread can widen several times, and stops can fill well past their level.</li>
+<li>The same slippage hurts tight stops most: 4 USD past a 3 USD stop is 2.3R, past a 25 USD stop about 1.2R.</li>
+<li>A news filter of roughly 30 minutes either side of high-impact US events skips about 1% of trading hours.</li>
+<li>Live calendar filters do not run in the Strategy Tester, so backtests and live trading can differ on news days.</li>
+</ul>
+
+<section class="faq">
+<h2>FAQ</h2>
+<h3>What time is NFP in MT5?</h3>
+<p>NFP is released at 08:30 New York time, which is 13:30 UTC in winter and 12:30 UTC in summer. On many brokers whose server runs GMT+2 in winter and GMT+3 in summer it shows as 15:30 server time, but check your own broker's clock in Market Watch.</p>
+<h3>Why does the gold spread widen during news?</h3>
+<p>In the seconds around a release, liquidity providers reduce the size they quote and widen their prices to protect themselves from the jump. Your broker passes that on, so the gap between bid and ask on XAUUSD can be several times its normal size for a short time.</p>
+<h3>Should I turn off my EA during news?</h3>
+<p>Many traders pause EAs, or use a news filter, around high-impact US releases, especially for breakout or tight-stop strategies. Whether it suits your EA depends on its stop size and logic; comparing results on a demo with and without the filter is the most direct way to decide.</p>
+<h3>Can a stop loss fail during news?</h3>
+<p>The stop is still triggered, but it becomes a market order and may be filled at a worse price than the stop level when price jumps. That slippage can make a loss larger than planned. A guaranteed stop is a separate product that most MT5 accounts do not offer.</p>
+<h3>Does the MT5 Strategy Tester include news events?</h3>
+<p>The price history includes the moves that happened on news days, but MT5's calendar functions do not work in the tester, so an EA's live news filter is ignored there unless the EA reads event times from its own file.</p>
+</section>
+
+<p class="note-small">For education only, not investment advice. Trading gold and CFDs is high risk and you can lose your capital.</p>
+
+    </article>
+    <nav class="pager"><a class="next" href="../../learn/best-time-to-trade-gold/"><small>Next guide</small><b>Best Time to Trade Gold (XAUUSD): What Hourly Data Shows</b></a></nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="../../"><img src="../../assets/logo-256.png" alt=""><span><b>GOLD</b>LAB</span></a>
+      <nav class="langs"><a href="../../learn/trading-gold-during-news/" aria-current="page">English</a> <a href="../../th/">ไทย</a> <a href="../../vi/">Tiếng Việt</a> <a href="../../id/">Bahasa Indonesia</a> <a href="../../es/">Español</a></nav>
+    </div>
+    <nav class="contact"><a href="https://line.me/R/ti/p/@065qwjtk" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/profile.php?id=61595254621291" target="_blank" rel="noopener">Facebook</a></nav>
+    <nav class="popular"><a href="../../tools/gold-lot-size-calculator/">XAUUSD lot size calculator</a><a href="../../tools/xauusd-pip-value-calculator/">Pip value calculator</a><a href="../../tools/margin-calculator/">Margin calculator</a><a href="../../tools/risk-reward-calculator/">Risk reward calculator</a><a href="../../ea/">MT5 gold EAs</a><a href="../../learn/">Gold trading guides</a><a href="../../#method">Our method</a><a href="../../#risk">Risk</a></nav>
+    <nav class="legal"><a href="../../buy/">Buy</a><a href="../../contact/">Contact</a><a href="../../terms/">Terms</a><a href="../../refund/">Refunds</a><a href="../../privacy/">Privacy</a></nav>
+    <p>GoldLab provides educational content only and is not a licensed investment adviser. Market data may be delayed or inaccurate.</p>
+    <p>© 2026 GoldLab. All rights reserved.</p>
+  </div>
+</footer>
+<a class="line-float" href="https://line.me/R/ti/p/@065qwjtk" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></a>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "677fc36224a84b3caab31be47f191410"}'></script>
+</body>
+</html>

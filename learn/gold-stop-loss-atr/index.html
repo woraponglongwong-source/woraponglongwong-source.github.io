@@ -106,6 +106,7 @@ ATR(14) = Wilder-smoothed average of the last 14 true ranges</pre>
 <h2>ATR trailing stops</h2>
 <p>An ATR stop can also follow price. A common version, often called a chandelier stop, places the stop a set number of ATRs below the highest high since entry for a buy (or above the lowest low for a sell), and only ever moves it in the trade's favour.</p>
 <div class="callout"><strong>Example.</strong> After the buy above, the highest high reaches 4,230.00 while ATR is still 8.0. A 2× ATR trail sits at 4,230.00 − 16.0 = 4,214.00. If price makes a new high, the stop moves up; if price falls back, the stop stays where it is.</div>
+<p>MT5 also has a built-in trailing stop measured in points; how it activates, the 2-digit vs 3-digit trap on gold and why it stops when the terminal is closed are covered in <a href="../../learn/trailing-stop-gold-mt5/">trailing stop on gold in MT5</a>.</p>
 <p>Indicator-based trails follow the same idea. Supertrend is built directly from ATR, and the Ichimoku Kijun line is a slower, range-based trail. The <a href="../../ea/supertrend-rider/">Supertrend Rider EA</a> and the <a href="../../ea/ichimoku-cloud/">Ichimoku Cloud EA</a> are Expert Advisors that automate these trailing rules.</p>
 
 <h2>Common mistakes</h2>

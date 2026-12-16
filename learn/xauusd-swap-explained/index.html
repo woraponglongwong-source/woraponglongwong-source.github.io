@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAUUSD Swap Explained: Overnight Fees on Gold · GoldLab</title>
+<meta name="description" content="XAUUSD swap explained: where to find gold swap rates in MT5, how to convert points to dollars, the triple-swap day and what overnight fees cost an EA.">
+<meta property="og:title" content="XAUUSD Swap Explained: Overnight Fees on Gold · GoldLab">
+<meta property="og:description" content="XAUUSD swap explained: where to find gold swap rates in MT5, how to convert points to dollars, the triple-swap day and what overnight fees cost an EA.">
+<meta property="og:image" content="https://goldlab.trade/assets/og/learn-xauusd-swap-explained.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://goldlab.trade/learn/xauusd-swap-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldLab">
+<link rel="canonical" href="https://goldlab.trade/learn/xauusd-swap-explained/">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "XAUUSD Swap Explained: Overnight Fees on Gold in MT5", "description": "XAUUSD swap explained: where to find gold swap rates in MT5, how to convert points to dollars, the triple-swap day and what overnight fees cost an EA.", "inLanguage": "en", "url": "https://goldlab.trade/learn/xauusd-swap-explained/", "image": "https://goldlab.trade/assets/og/learn-xauusd-swap-explained.jpg", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://goldlab.trade/learn/xauusd-swap-explained/", "author": {"@type": "Organization", "name": "GoldLab", "url": "https://goldlab.trade/"}, "publisher": {"@type": "Organization", "name": "GoldLab", "logo": {"@type": "ImageObject", "url": "https://goldlab.trade/assets/logo.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is swap on XAUUSD?", "acceptedAnswer": {"@type": "Answer", "text": "It is the overnight financing fee a broker charges (or occasionally pays) for holding a gold CFD position past the daily rollover. MT5 shows it in the Swap column, with separate rates for buy and sell positions."}}, {"@type": "Question", "name": "How do I calculate the swap on gold in dollars?", "acceptedAnswer": {"@type": "Answer", "text": "If the swap is in points, multiply the points by the point size, the contract size and the lots. On a 100 oz contract with a 2-digit quote, −30 points on 0.10 lot is 30 × 0.01 × 100 × 0.10 = 3 USD per night."}}, {"@type": "Question", "name": "Why is swap on gold tripled on one day?", "acceptedAnswer": {"@type": "Answer", "text": "Positions held over the weekend are not charged on Saturday and Sunday, so the broker charges three nights on one weekday instead. The day is shown as 3-day swap in the symbol specification; Wednesday is common but not universal."}}, {"@type": "Question", "name": "Do I pay swap if I close my gold trade the same day?", "acceptedAnswer": {"@type": "Answer", "text": "No. Swap is applied only to positions open at the broker's rollover time, usually around midnight server time. A trade opened and closed between two rollovers pays no swap."}}, {"@type": "Question", "name": "Does the MT5 Strategy Tester include swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the symbol has swap rates set, but it uses the current rates for the whole test period. Past rates were different, so treat the swap figure in a backtest as an estimate and compare a run with zero swap."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GoldLab", "item": "https://goldlab.trade/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://goldlab.trade/learn/"}, {"@type": "ListItem", "position": 3, "name": "XAUUSD Swap Explained: Overnight Fees on Gold in MT5", "item": "https://goldlab.trade/learn/xauusd-swap-explained/"}]}]</script>
+<meta name="theme-color" content="#070d1a">
+<meta name="google-site-verification" content="AoyS69iYM0KUBS375ShKPWs4FY5b3LdPtCelTJK63AM" />
+<link rel="alternate" hreflang="en" href="https://goldlab.trade/learn/xauusd-swap-explained/">
+<link rel="alternate" hreflang="x-default" href="https://goldlab.trade/learn/xauusd-swap-explained/">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/logo-256.png" alt="GoldLab logo" width="40" height="40"><span><b>GOLD</b>LAB</span></a>
+    <nav class="nav-links">
+      <a href="../../#levels">Today's levels</a>
+      <a href="../../#lessons">Lessons</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../ea/" class="nav-ea">EAs</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../buy/" class="nav-ea">Buy</a>
+    </nav>
+    <label class="lang" aria-label="Language">
+      <select onchange="location.href=this.value"><option value="../../learn/xauusd-swap-explained/" selected>English</option><option value="../../th/">ไทย</option><option value="../../vi/">Tiếng Việt</option><option value="../../id/">Bahasa Indonesia</option><option value="../../es/">Español</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="wrap article-wrap">
+    <nav class="crumbs"><a href="../../">GoldLab</a> <span>/</span> <a href="../../learn/">Learn</a></nav>
+    <header class="article-head">
+      <div class="kicker">Guide · 9 min read · Updated 2026-12-01</div>
+      <h1>XAUUSD Swap Explained: Overnight Fees on Gold in MT5</h1>
+      <p class="lead">XAUUSD swap explained: where to find gold swap rates in MT5, how to convert points to dollars, the triple-swap day and what overnight fees cost an EA.</p>
+    </header>
+    <article class="article">
+<p class="intro">If you hold a gold position past the broker's daily rollover, MT5 adds a line to the <em>Swap</em> column: a small charge (or, less often, a credit) for keeping the trade open overnight. One night rarely matters. Two weeks of nights on a trend trade, or a stack of grid positions held for a month, can cost more than the spread. This guide explains what the XAUUSD swap is, where to find your broker's numbers in MT5, how to turn them into dollars, and when swap should change how you run an EA.</p>
+
+<h2>What the swap on gold actually is</h2>
+<p>A CFD on gold is a leveraged position: you control 100 oz per lot while posting only a margin deposit. The broker charges a financing fee for carrying that position from one trading day to the next. In MT5 this fee is called <strong>swap</strong> (other platforms say rollover, overnight fee or financing). It is applied once per day at the broker's rollover time, usually around 00:00 server time, to every position that is still open at that moment.</p>
+<p>Three facts follow from that:</p>
+<ul>
+<li><strong>Only open positions at rollover pay.</strong> A trade opened at 09:00 and closed at 18:00 server time pays no swap at all.</li>
+<li><strong>Long and short have different rates.</strong> The broker sets a <em>swap long</em> and a <em>swap short</em> per symbol. On gold the long side is usually negative. The short side can be negative too, because the broker adds its own markup to both sides.</li>
+<li><strong>Rates change.</strong> They follow interest rates and the broker's pricing, and brokers update them without notice. Treat any number you saw last month as out of date.</li>
+</ul>
+
+<h2>Where to find the swap in MT5</h2>
+<p>Open <strong>Market Watch</strong> (Ctrl+M), right-click XAUUSD (or your broker's version, such as XAUUSDm or GOLD) and choose <strong>Specification</strong>. Look for four lines:</p>
+<table>
+<thead><tr><th>Field</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>Swap type</td><td>The unit the rates are in: points, money (deposit or margin currency), or interest (percent per year).</td></tr>
+<tr><td>Swap long</td><td>Charge (negative) or credit (positive) per lot per night for buy positions.</td></tr>
+<tr><td>Swap short</td><td>The same for sell positions.</td></tr>
+<tr><td>3-day swap</td><td>The weekday on which the charge is tripled to cover the weekend. Wednesday is common, but check: some brokers use Friday for metals.</td></tr>
+</tbody>
+</table>
+<p>Also note the <strong>Digits</strong> and <strong>Contract size</strong> lines on the same screen. You need both to convert a swap in points into dollars.</p>
+
+<h2>Turning swap points into dollars</h2>
+<p>Most brokers quote gold swap in points. A point is the smallest price step: 0.01 on a 2-digit quote (4,000.25) and 0.001 on a 3-digit quote (4,000.253). With a 100 oz contract:</p>
+<p><strong>Swap per night (USD) = swap points × point size × contract size × lots</strong></p>
+<div class="callout"><strong>Example, 2-digit quote.</strong> The specification shows swap long −30 points (illustrative number, not a real broker's rate). One point = 0.01 × 100 oz = 1 USD per lot. So 1.00 lot pays 30 USD per night, 0.10 lot pays 3.00 USD, and on the 3-day swap day 0.10 lot pays 9.00 USD.</div>
+<div class="callout"><strong>Same cost, 3-digit quote.</strong> One point = 0.001 × 100 = 0.10 USD per lot, so the broker would show the same charge as −300 points. If you compare brokers, convert both to dollars first; −300 is not ten times worse than −30 when the digits differ.</div>
+<p>If the swap type is <strong>interest</strong>, the rate is a yearly percentage of the position's value:</p>
+<p><strong>Swap per night = lots × contract size × price × annual rate ÷ 360</strong> (some brokers divide by 365)</p>
+<div class="callout"><strong>Example, percent mode.</strong> 0.10 lot at a price of 4,000 is 10 oz × 4,000 = 40,000 USD of gold. At an illustrative −6% a year: 40,000 × 0.06 ÷ 360 = 6.67 USD per night (6.58 USD with a 365-day year). Because it is a percentage, the charge grows as the gold price rises.</div>
+<p>The <a href="../../tools/xauusd-pip-value-calculator/">XAUUSD pip value calculator</a> helps if you are unsure what one point is worth at your lot size.</p>
+
+<h2>Counting the nights, including the triple day</h2>
+<p>Swap is charged per rollover, not per calendar day, and the 3-day swap day carries the weekend. With Wednesday as the 3-day day, a buy opened Monday morning and closed Friday afternoon passes four rollovers: Monday, Tuesday, Wednesday (×3) and Thursday, which is 1 + 1 + 3 + 1 = <strong>6 nights of swap</strong>. At 0.10 lot and −30 USD per lot per night, that is 0.10 × 30 × 6 = <strong>18 USD</strong>.</p>
+<p>The rule for a whole week is simple: five rollovers, one of them tripled, so seven nights of swap per week held. Two full weeks = 14 nights.</p>
+
+<h2>Swap compared with spread and with your risk</h2>
+<p>Spread is paid once per trade; swap is paid every night. That is why holding time decides which one matters. Take a 10,000 USD account risking 1% (100 USD) per trade with a 20 USD stop on gold:</p>
+<p>Lot size = 100 ÷ (20 × 100) = <strong>0.05 lot</strong> (the <a href="../../tools/gold-lot-size-calculator/">lot size calculator</a> does this for you).</p>
+<table>
+<thead><tr><th>Cost</th><th>How it is worked out</th><th>USD</th><th>Share of 1R (100 USD)</th></tr></thead>
+<tbody>
+<tr><td>Spread 0.25 USD</td><td>0.25 × 100 × 0.05</td><td>1.25</td><td>1.3%</td></tr>
+<tr><td>Swap, 1 night</td><td>30 × 0.05</td><td>1.50</td><td>1.5%</td></tr>
+<tr><td>Swap, 1 week (7 nights)</td><td>1.50 × 7</td><td>10.50</td><td>10.5%</td></tr>
+<tr><td>Swap, 2 weeks (14 nights)</td><td>1.50 × 14</td><td>21.00</td><td>21%</td></tr>
+</tbody>
+</table>
+<p>For an intraday trade the swap line is zero and spread is the main cost (see <a href="../../learn/xauusd-spread-explained/">XAUUSD spread explained</a>). For a two-week trend trade, swap at these rates eats about a fifth of 1R, roughly 17 times the spread. A trend system that targets 3R would net closer to 2.8R before commission, and every losing trade held for days loses a little more than 1R.</p>
+
+<h2>What swap means for different EAs</h2>
+<ul>
+<li><strong>Intraday and session EAs</strong> that close before rollover pay no swap. Check the EA's exit time against your broker's server time, not your local time.</li>
+<li><strong>Trend and channel EAs</strong> that hold for days, such as a Donchian system like <a href="../../ea/turtle-channel/">Turtle Channel</a> on H4/D1 or a trailing-stop system like <a href="../../ea/supertrend-rider/">Supertrend Rider</a>, pay swap on every night they stay in. On a long side with negative swap, that is a steady drag; on a short side it may be smaller, zero or occasionally positive.</li>
+<li><strong>Grid and averaging EAs</strong> hold several positions at once, often for weeks. Five positions of 0.05 lot (0.25 lot total) held four weeks = 28 nights × 0.25 × 30 = <strong>210 USD</strong>, charged even if price only drifts sideways. This is one more reason such systems look better on paper than in a live account (see <a href="../../learn/martingale-vs-grid-vs-stop-loss-ea/">martingale vs grid vs stop-loss EAs</a>).</li>
+</ul>
+<p>Never treat a positive swap as income to aim for. Brokers can change it overnight, and a gold move of a few dollars against the position outweighs months of small credits.</p>
+
+<h2>Swap in the Strategy Tester</h2>
+<p>The MT5 Strategy Tester charges swap using the rates in the symbol specification <em>at the time you run the test</em>, applied to the whole history. Real past rates were different, sometimes very different when interest rates moved. So:</p>
+<ul>
+<li>Check the swap total in the backtest report or in the deals list; it is reported separately from profit.</li>
+<li>For an EA that holds overnight, rerun the test after a broker changes its rates, and compare the result with swap set to zero to see how much of the edge it removes.</li>
+<li>If a backtest only looks good because of a positive swap on one side, treat that as fragile.</li>
+</ul>
+<p>The full process is in <a href="../../learn/backtest-ea-mt5-strategy-tester/">how to backtest an EA in MT5</a>.</p>
+
+<h2>Swap-free (Islamic) accounts</h2>
+<p>Many brokers offer swap-free accounts. They do not remove the cost of carrying a position for free: common replacements are a fixed administration fee after a set number of nights, a wider spread, or a limit on how many days a position may stay open. Read the account terms before assuming a swap-free account is cheaper for a long-hold EA.</p>
+
+<div class="callout warn"><strong>Honest risk note.</strong> Swap is a real, recurring cost, but it is small next to the price risk of a leveraged gold position. Cutting swap is never a reason to remove a stop loss or hold a losing trade "until it comes back". The rates in this guide are illustrative; use your own broker's specification, test on a demo account first, and remember that past and backtested results do not guarantee future results. Nothing here is a trade recommendation.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+<li>Swap is charged at each rollover on positions still open; intraday trades closed before rollover pay none.</li>
+<li>Find swap long, swap short, swap type and the 3-day swap day in the XAUUSD Specification window.</li>
+<li>On a 100 oz contract, 1 point = 1 USD per lot on a 2-digit quote and 0.10 USD per lot on a 3-digit quote.</li>
+<li>A week held = seven nights of swap. On multi-week trend or grid trades, swap can cost far more than the spread.</li>
+<li>The Strategy Tester uses today's swap rates for all history; check the swap total separately.</li>
+</ul>
+
+<section class="faq">
+<h2>FAQ</h2>
+<h3>What is swap on XAUUSD?</h3>
+<p>It is the overnight financing fee a broker charges (or occasionally pays) for holding a gold CFD position past the daily rollover. MT5 shows it in the Swap column, with separate rates for buy and sell positions.</p>
+<h3>How do I calculate the swap on gold in dollars?</h3>
+<p>If the swap is in points, multiply the points by the point size, the contract size and the lots. On a 100 oz contract with a 2-digit quote, −30 points on 0.10 lot is 30 × 0.01 × 100 × 0.10 = 3 USD per night.</p>
+<h3>Why is swap on gold tripled on one day?</h3>
+<p>Positions held over the weekend are not charged on Saturday and Sunday, so the broker charges three nights on one weekday instead. The day is shown as 3-day swap in the symbol specification; Wednesday is common but not universal.</p>
+<h3>Do I pay swap if I close my gold trade the same day?</h3>
+<p>No. Swap is applied only to positions open at the broker's rollover time, usually around midnight server time. A trade opened and closed between two rollovers pays no swap.</p>
+<h3>Does the MT5 Strategy Tester include swap?</h3>
+<p>Yes, if the symbol has swap rates set, but it uses the current rates for the whole test period. Past rates were different, so treat the swap figure in a backtest as an estimate and compare a run with zero swap.</p>
+</section>
+
+<p class="note-small">For education only, not investment advice. Trading gold and CFDs is high risk and you can lose your capital.</p>
+
+    </article>
+    <nav class="pager"><a class="next" href="../../learn/trailing-stop-gold-mt5/"><small>Next guide</small><b>Trailing Stop on Gold (XAUUSD) in MT5: How It Works, with Examples</b></a></nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="../../"><img src="../../assets/logo-256.png" alt=""><span><b>GOLD</b>LAB</span></a>
+      <nav class="langs"><a href="../../learn/xauusd-swap-explained/" aria-current="page">English</a> <a href="../../th/">ไทย</a> <a href="../../vi/">Tiếng Việt</a> <a href="../../id/">Bahasa Indonesia</a> <a href="../../es/">Español</a></nav>
+    </div>
+    <nav class="contact"><a href="https://line.me/R/ti/p/@065qwjtk" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/profile.php?id=61595254621291" target="_blank" rel="noopener">Facebook</a></nav>
+    <nav class="popular"><a href="../../tools/gold-lot-size-calculator/">XAUUSD lot size calculator</a><a href="../../tools/xauusd-pip-value-calculator/">Pip value calculator</a><a href="../../tools/margin-calculator/">Margin calculator</a><a href="../../tools/risk-reward-calculator/">Risk reward calculator</a><a href="../../ea/">MT5 gold EAs</a><a href="../../learn/">Gold trading guides</a><a href="../../#method">Our method</a><a href="../../#risk">Risk</a></nav>
+    <nav class="legal"><a href="../../buy/">Buy</a><a href="../../contact/">Contact</a><a href="../../terms/">Terms</a><a href="../../refund/">Refunds</a><a href="../../privacy/">Privacy</a></nav>
+    <p>GoldLab provides educational content only and is not a licensed investment adviser. Market data may be delayed or inaccurate.</p>
+    <p>© 2026 GoldLab. All rights reserved.</p>
+  </div>
+</footer>
+<a class="line-float" href="https://line.me/R/ti/p/@065qwjtk" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></a>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "677fc36224a84b3caab31be47f191410"}'></script>
+</body>
+</html>
